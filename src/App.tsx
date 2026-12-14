@@ -134,7 +134,7 @@ export default function App() {
         </div>
 
         {/* À propos */}
-        <section id="apropos" className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+        <section id="apropos" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20 lg:py-24">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
               <p className="text-xs font-semibold tracking-wide text-neutral-500">À propos</p>
@@ -163,7 +163,10 @@ export default function App() {
         </section>
 
         {/* Parcours */}
-        <section id="parcours" className="border-y border-neutral-200 bg-white py-20 lg:py-24">
+        <section
+          id="parcours"
+          className="scroll-mt-20 border-y border-neutral-200 bg-white py-20 lg:py-24"
+        >
           <div className="mx-auto max-w-6xl px-6">
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div>
@@ -357,7 +360,7 @@ export default function App() {
         </section>
 
         {/* Formation */}
-        <section id="formation" className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+        <section id="formation" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20 lg:py-24">
           <div className="max-w-xl">
             <p className="text-xs font-semibold tracking-wide text-neutral-500">Formation</p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl text-balance">
@@ -396,7 +399,10 @@ export default function App() {
         </div>
 
         {/* Mon Objectif — Light Monochrome Architectural Chapter */}
-        <section id="objectif" className="border-y border-neutral-200 bg-white py-20 lg:py-24">
+        <section
+          id="objectif"
+          className="scroll-mt-20 border-y border-neutral-200 bg-white py-20 lg:py-24"
+        >
           <div className="mx-auto max-w-6xl px-6">
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-5">
@@ -469,7 +475,7 @@ export default function App() {
         </section>
 
         {/* Compétences & Langues */}
-        <section id="competences" className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+        <section id="competences" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20 lg:py-24">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-xs font-semibold tracking-wide text-neutral-500">Compétences</p>

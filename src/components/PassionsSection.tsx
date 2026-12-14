@@ -65,7 +65,7 @@ export function PassionsSection() {
   const activePassion = PASSIONS.find((p) => p.id === activeId) ?? PASSIONS[0];
 
   return (
-    <section id="passions" className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+    <section id="passions" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20 lg:py-24">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="max-w-xl">
           <p className="text-xs font-semibold tracking-wide text-neutral-500">Passions</p>
@@ -84,9 +84,11 @@ export function PassionsSection() {
             return (
               <button
                 key={item.id}
+                id={`passion-tab-${item.id}`}
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
+                aria-controls="passion-tabpanel"
                 onClick={() => setActiveId(item.id)}
                 className={`rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
                   isSelected
@@ -102,10 +104,16 @@ export function PassionsSection() {
       </div>
 
       {/* Featured spotlight for the selected passion */}
-      <div className="mt-10 grid items-stretch gap-6 rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6 lg:grid-cols-12">
+      <div
+        id="passion-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`passion-tab-${activePassion.id}`}
+        className="mt-10 grid items-stretch gap-6 rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6 lg:grid-cols-12"
+      >
         <div className="aspect-[4/3] overflow-hidden rounded-xl bg-[#F4F4F5] lg:col-span-6 lg:aspect-auto lg:min-h-[340px]">
           {activePassion.image ? (
             <ResilientImage
+              key={activePassion.image}
               src={activePassion.image}
               alt={activePassion.imageAlt ?? activePassion.title}
               fallbackLabel={activePassion.title}

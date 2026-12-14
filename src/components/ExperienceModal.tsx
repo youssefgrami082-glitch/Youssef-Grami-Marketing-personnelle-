@@ -13,6 +13,9 @@ export function ExperienceModal({experience, onClose}: ExperienceModalProps) {
   useEffect(() => {
     if (!experience) return;
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
@@ -20,7 +23,10 @@ export function ExperienceModal({experience, onClose}: ExperienceModalProps) {
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [experience, onClose]);
 
   if (!experience) return null;

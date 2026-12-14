@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {ArrowUpRight, Check, Copy, Mail, MessageCircle} from 'lucide-react';
 import {CONTACT_CHANNELS} from '../data/portfolioData';
 
@@ -13,15 +13,52 @@ export function ContactSection() {
   const [topic, setTopic] = useState<string>(PROJECT_TOPICS[0]);
   const [senderName, setSenderName] = useState('');
   const [message, setMessage] = useState('');
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
+    let success = false;
     try {
-      await navigator.clipboard.writeText(CONTACT_CHANNELS.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(CONTACT_CHANNELS.email);
+        success = true;
+      }
     } catch {
-      // Fallback without throwing if clipboard is unavailable
-      setCopied(false);
+      success = false;
+    }
+
+    if (!success) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = CONTACT_CHANNELS.email;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        success = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        success = false;
+      }
+    }
+
+    if (success) {
+      setCopied(true);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 2200);
     }
   };
 
@@ -40,7 +77,10 @@ export function ContactSection() {
   const whatsappHref = `${CONTACT_CHANNELS.whatsappUrl}?text=${encodeURIComponent(formattedBody)}`;
 
   return (
-    <section id="contact" className="border-t border-neutral-200 bg-white py-20 lg:py-24">
+    <section
+      id="contact"
+      className="scroll-mt-20 border-t border-neutral-200 bg-white py-20 lg:py-24"
+    >
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -67,7 +107,8 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 px-3 py-2 text-xs font-medium text-neutral-700 whitespace-nowrap shrink-0 transition-colors hover:border-neutral-400 hover:text-[#111113]"
+                  aria-live="polite"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 px-3 py-2 text-xs font-medium text-neutral-700 whitespace-nowrap shrink-0 transition-colors hover:border-neutral-400 hover:text-[#111111]"
                 >
                   {copied ? (
                     <>
@@ -157,7 +198,7 @@ export function ContactSection() {
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   placeholder="Ex. Amine · Société Atlas"
-                  className="mt-1.5 w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-[#111113] placeholder:text-neutral-400 focus:border-[#111113] focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-neutral-400 focus:border-[#111111] focus:outline-none"
                 />
               </div>
 
@@ -174,7 +215,7 @@ export function ContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Décrivez brièvement votre besoin, vos délais ou votre idée..."
-                  className="mt-1.5 w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-[#111113] placeholder:text-neutral-400 focus:border-[#111113] focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-neutral-400 focus:border-[#111111] focus:outline-none"
                 />
               </div>
             </div>
@@ -192,7 +233,7 @@ export function ContactSection() {
 
               <a
                 href={mailtoHref}
-                className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white px-5 py-2.5 text-xs font-semibold text-[#111113] whitespace-nowrap shrink-0 transition-colors hover:border-[#111113]"
+                className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white px-5 py-2.5 text-xs font-semibold text-[#111111] whitespace-nowrap shrink-0 transition-colors hover:border-[#111111]"
               >
                 <Mail className="h-4 w-4" />
                 <span>Ouvrir dans mon email</span>
